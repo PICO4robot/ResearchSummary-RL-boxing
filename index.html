@@ -3,77 +3,332 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>人形机器人拳击演示视频对比</title>
+<title>人形机器人拳击 · 证据索引</title>
+<meta name="description" content="人形机器人拳击的公开演示索引：按自主程度、仿真与真机、开源与赛事分层，附原始来源与判读要点。">
 <style>
   :root{
-    --bg:#0e1116; --panel:#171c24; --panel-2:#1e2530; --line:#2a3340;
-    --text:#e6edf3; --muted:#93a1b1; --accent:#ff5a5f; --blue:#5aa9ff; --green:#3ddc97; --amber:#ffc857;
+    --ink:#0c0e11; --ink-2:#14171c; --paper:#f4f1ea; --paper-2:#ebe6da;
+    --line:#d6d0c3; --line-dark:#2a2e35; --blue:#1d4bff; --blue-ink:#1740d6;
+    --text:#121316; --muted:#6c6a64; --yellow:#f5c84c; --red:#c8362f; --serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","STSong",serif;
+    --sans:"Inter","Helvetica Neue",Arial,"Noto Sans SC","PingFang SC",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif}
-  header{padding:28px 24px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#151a22,#0e1116)}
-  h1{margin:0 0 8px;font-size:24px;letter-spacing:.3px}
-  .sub{color:var(--muted);max-width:980px;margin:0}
-  .banner{margin:18px 24px;padding:12px 14px;border:1px solid #4a3a1a;background:#241d0f;color:#ffd98a;border-radius:10px;font-size:13px}
-  .bar{display:flex;flex-wrap:wrap;gap:8px;padding:16px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(14,17,22,.94);backdrop-filter:blur(6px);z-index:5}
-  button{background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
-  button:hover{border-color:#4a5a6d}
-  button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-  main{padding:22px 24px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;max-width:1600px;margin:0 auto}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--text);font:15px/1.65 var(--sans)}
+  a{color:inherit}
+  .shell{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+
+  /* ---------- sidebar ---------- */
+  .side{background:var(--ink);color:#e9e6df;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 18px 16px;border-right:1px solid var(--line-dark)}
+  .brand{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:#fff}
+  .brand svg{flex:0 0 34px;margin-top:2px}
+  .brand b{display:block;font:700 15px/1.2 var(--sans);letter-spacing:.02em}
+  .brand span{display:block;font:10px/1.5 var(--mono);letter-spacing:.16em;color:#8b9098;text-transform:uppercase;margin-top:4px}
+  .search{margin:22px 0 18px;display:flex;align-items:center;gap:8px;border:1px solid #333941;padding:0 10px;background:#12151a}
+  .search svg{flex:0 0 14px;color:#8b9098}
+  .search input{flex:1;min-width:0;background:none;border:0;color:#fff;font:13px var(--sans);padding:11px 0;outline:none}
+  .search input::placeholder{color:#767c85}
+  .search kbd{font:10px var(--mono);color:#767c85;border:1px solid #333941;padding:1px 5px}
+  .side-label{font:10px var(--mono);letter-spacing:.18em;color:#767c85;text-transform:uppercase;margin:14px 0 8px;display:flex;justify-content:space-between}
+  .nav{display:flex;flex-direction:column;gap:1px}
+  .nav a{display:flex;align-items:center;gap:10px;padding:9px 8px;text-decoration:none;color:#cfd2d8;font-size:13.5px;border-left:2px solid transparent}
+  .nav a svg{width:15px;height:15px;color:#8b9098}
+  .nav a em{margin-left:auto;font:11px var(--mono);color:#767c85;font-style:normal}
+  .nav a:hover{background:#15191f;color:#fff}
+  .nav a.on{background:#1a1f26;color:#fff;border-left-color:var(--blue)}
+  .nav a.on svg{color:#fff}
+  .topics{display:flex;flex-direction:column;margin-top:2px}
+  .topics button{display:flex;align-items:center;gap:8px;background:none;border:0;border-left:1px solid #2a2f36;color:#a9aeb6;padding:7px 8px 7px 14px;font:12.5px var(--sans);text-align:left;cursor:pointer}
+  .topics button:hover{color:#fff;border-left-color:#5b6470}
+  .topics button b{margin-left:auto;font:11px var(--mono);color:#767c85;font-weight:400}
+  .side-foot{margin-top:auto;border-top:1px solid #24282e;padding-top:12px;font:11px/1.7 var(--mono);color:#767c85;letter-spacing:.04em}
+  .side-foot .dot{display:inline-block;width:6px;height:6px;background:var(--yellow);margin-right:7px;vertical-align:1px}
+  .side-foot a{display:block;color:#cfd2d8;text-decoration:none;margin-top:8px;font-family:var(--sans);font-size:12px}
+  .side-foot a:hover{color:#fff}
+
+  /* ---------- main ---------- */
+  .main{min-width:0;display:flex;flex-direction:column}
+  .topbar{display:flex;align-items:center;gap:16px;padding:0 34px;height:58px;border-bottom:1px solid var(--line);background:rgba(244,241,234,.94);position:sticky;top:0;z-index:20}
+  .crumb{font:10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:9px}
+  .crumb i{width:6px;height:6px;background:var(--blue);display:inline-block}
+  .top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .top-actions a{font:12px var(--sans);text-decoration:none;padding:9px 14px;border:1px solid var(--text);color:var(--text)}
+  .top-actions a.primary{background:var(--text);color:var(--paper)}
+  .top-actions a:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+  .wrap{padding:0 34px;max-width:1180px;width:100%;margin:0 auto}
+
+  .kicker{font:10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue);display:flex;gap:10px;align-items:center;margin:42px 0 16px}
+  .kicker::before{content:"";width:22px;height:1px;background:var(--blue)}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:34px;border-bottom:1px solid var(--line);padding-bottom:34px}
+  h1{font:700 clamp(38px,5.2vw,68px)/1.04 var(--serif);letter-spacing:-.02em;margin:0 0 22px}
+  h1 .accent{color:var(--blue);display:block}
+  .lede{max-width:44em;color:#3c3b37;font-size:15.5px;margin:0 0 26px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--blue);color:#fff;text-decoration:none;padding:12px 18px;font:600 13px var(--sans);border:1px solid var(--blue)}
+  .btn:hover{background:var(--blue-ink);border-color:var(--blue-ink)}
+  .btn.ghost{background:none;color:var(--text);border-color:var(--text);font-weight:500}
+  .btn.ghost:hover{background:var(--text);color:var(--paper)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;background:var(--ink);border:1px solid var(--ink)}
+  .stat{padding:18px 16px 16px;border-right:1px solid #262b32;border-bottom:1px solid #262b32;color:#fff}
+  .stat:nth-child(2n){border-right:0}
+  .stat:nth-child(n+3){border-bottom:0}
+  .stat svg{width:20px;height:20px;color:var(--yellow);margin-bottom:12px}
+  .stat b{display:block;font:600 34px/1 var(--sans);letter-spacing:-.03em}
+  .stat span{display:block;font:11px var(--mono);color:#9aa0a8;margin-top:8px;letter-spacing:.06em}
+  .stat-note{grid-column:1/-1;background:#fff;border:1px solid var(--ink);border-top:0;padding:9px 12px;font:11px/1.5 var(--mono);color:var(--muted)}
+
+  section{padding:34px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;align-items:end;margin-bottom:22px}
+  .sec-head h2{font:700 32px/1.1 var(--serif);margin:8px 0 0;letter-spacing:-.01em}
+  .sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+  .map{list-style:none;margin:0;padding:0}
+  .map li{border-top:1px solid var(--line)}
+  .map a{display:grid;grid-template-columns:44px minmax(0,1fr) 90px 22px;gap:16px;align-items:start;padding:18px 6px 18px 0;text-decoration:none}
+  .map a:hover{background:#efe9dd}
+  .map .no{font:11px var(--mono);color:var(--muted);padding-top:4px}
+  .map h3{font:600 18px/1.4 var(--serif);margin:0 0 4px}
+  .map p{margin:0;color:var(--muted);font-size:13px}
+  .map .n{font:12px var(--mono);color:var(--muted);text-align:right;padding-top:5px}
+  .map .n b{font:600 17px var(--sans);color:var(--text)}
+  .map .arw{color:var(--blue);font-size:16px;padding-top:3px}
+
+  .notes{list-style:none;margin:0;padding:0;counter-reset:n}
+  .notes li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+  .notes li::before{counter-increment:n;content:"0" counter(n);font:11px var(--mono);color:var(--blue);padding-top:3px}
+  .notes b{display:block;font:600 15px/1.5 var(--sans);margin-bottom:3px}
+  .notes span{color:var(--muted);font-size:13px}
+
+  .log{list-style:none;margin:0;padding:0;font-size:14px}
+  .log li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
+  .log time{font:11px var(--mono);color:var(--muted)}
+  .log a{text-decoration:none;font-weight:500}
+  .log a:hover{color:var(--blue)}
+  .log em{font:11px var(--mono);color:var(--muted);font-style:normal}
+
+  .featured{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .feat{display:grid;grid-template-rows:220px auto;border:1px solid var(--line);background:#faf8f2;text-decoration:none}
+  .feat:hover{border-color:var(--text)}
+  .feat .shot{overflow:hidden;border-bottom:1px solid var(--line);background:#000}
+  .feat video{width:100%;height:100%;object-fit:cover;display:block}
+  .feat .txt{padding:16px 18px 18px}
+  .feat .lab{font:10px var(--mono);letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+  .feat h3{font:600 21px/1.35 var(--serif);margin:8px 0 8px}
+  .feat p{margin:0 0 12px;color:var(--muted);font-size:13px}
+  .feat .more{font:12px var(--sans);font-weight:600;border-bottom:1px solid var(--text)}
+
+  /* library */
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0 18px;border-bottom:1px solid var(--line);margin-bottom:24px}
+  .chip{background:none;border:1px solid var(--line);padding:7px 12px;font:12px var(--sans);color:#3c3b37;cursor:pointer}
+  .chip:hover{border-color:var(--text)}
+  .chip.on{background:var(--text);border-color:var(--text);color:var(--paper)}
+  .chip em{font:10px var(--mono);color:inherit;opacity:.6;margin-left:4px;font-style:normal}
+  .result{margin-left:auto;font:11px var(--mono);color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px}
+  .card{border-top:2px solid var(--text);padding-top:12px;display:flex;flex-direction:column;min-width:0}
   .card.hide{display:none}
-  .media{aspect-ratio:16/10;background:#000;position:relative}
-  .media video,.media img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-  .media img{object-fit:contain;background:#0a0d12}
-  .media .cta{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#242c38,#0a0d12);color:#fff;text-decoration:none;font-size:17px;font-weight:600}
-  .body{padding:12px 14px 14px}
-  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-  .tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-  .tag.auto{color:var(--green);border-color:#215c42}
-  .tag.tele{color:var(--amber);border-color:#5a4620}
-  .tag.sim{color:var(--blue);border-color:#1f4468}
-  .tag.real{color:var(--accent);border-color:#6a2a2c}
-  h2{font-size:15px;margin:0 0 6px}
-  .meta{font-size:12px;color:var(--muted);margin:0 0 8px}
-  .note{font-size:13px;margin:0 0 10px}
-  .watch{font-size:12px;color:#bfd0e0;margin:0}
-  .watch b{color:#fff}
-  .src{font-size:12px;margin-top:6px}
-  .src a{color:var(--blue);text-decoration:none}
+  .card .media{aspect-ratio:16/10;background:#000;border:1px solid var(--line);position:relative;overflow:hidden}
+  .card .media video,.card .media img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .media img{object-fit:contain;background:#0a0d12}
+  .card .media .cta{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#e9e4d8;color:var(--text);text-decoration:none;font:600 14px var(--sans)}
+  .card .media .cta:hover{background:var(--blue);color:#fff}
+  .card .body{padding:12px 0 0;display:flex;flex-direction:column;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+  .tag{font:9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border:1px solid var(--line);color:var(--muted)}
+  .tag.auto{color:#1c6b4a;border-color:#9dc3af}
+  .tag.tele{color:#8a5a12;border-color:#d6b98b}
+  .tag.sim{color:var(--blue);border-color:#a9b9f5}
+  .tag.real{color:var(--red);border-color:#dda7a3}
+  .card h2{font:600 17.5px/1.4 var(--serif);margin:0 0 6px}
+  .meta{font:11px/1.55 var(--mono);color:var(--muted);margin:0 0 9px}
+  .note{font-size:13px;margin:0 0 8px;color:#2c2b28}
+  .watch{font-size:12px;color:var(--muted);margin:0 0 10px}
+  .watch b{color:var(--text)}
+  .src{font:11px var(--mono);color:var(--muted);margin-top:auto}
+  .src a{color:var(--blue-ink);text-decoration:none}
   .src a:hover{text-decoration:underline}
-  footer{padding:0 24px 50px;color:var(--muted);font-size:12px;max-width:1100px;margin:0 auto}
-  .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding:12px 24px}
+
+  footer{padding:30px 0 50px}
+  .foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;font:11.5px/1.7 var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+  .foot a{color:var(--text)}
+
+  .topics button.on{color:#fff;border-left-color:var(--blue);background:#1a1f26}
+  .card{scroll-margin-top:76px}
+  .card:target{border-top-color:var(--blue)}
+  .card:target .media{outline:2px solid var(--blue);outline-offset:2px}
+
+  @media (max-width:1080px){
+    .shell{grid-template-columns:220px minmax(0,1fr)}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .hero{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(4,1fr)}
+    .stat{border-bottom:0}
+    .stat:nth-child(n){border-right:1px solid #262b32}
+    .stat:last-child{border-right:0}
+  }
+  @media (max-width:760px){
+    .shell{grid-template-columns:1fr}
+    .side{position:static;height:auto;padding:16px 18px 18px}
+    .search{margin:12px 0 0}
+    .topics,.nav,.side-label,.side-foot{display:none}
+    .topbar{padding:0 18px}
+    .wrap{padding:0 18px}
+    .stats{grid-template-columns:1fr 1fr}
+    .sec-head{grid-template-columns:1fr}
+    .map a{grid-template-columns:32px minmax(0,1fr) 60px 18px}
+    .featured{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .top-actions a.primary{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header>
-  <h1>人形机器人拳击演示视频对比</h1>
-  <p class="sub">开源方法、官方发布与赛事回放的集中对比。按“自主 / 遥操作 / 仿真 / 真机”标注；不同视频不是同一套评测，只看行为特征，不做强弱排名。</p>
-</header>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M9 11h22M9 20h22M9 29h22"/>
+        <path d="M13 7v26M27 7v26" stroke-dasharray="2 3"/>
+        <circle cx="20" cy="20" r="17"/>
+      </svg>
+      <span><b>RL / BOXING</b>RESEARCH KNOWLEDGE<br>SYSTEM</span>
+    </a>
 
-<div class="banner">素材来自各项目页与官方发布，已降码率以便在线播放；外部原始链接保留在卡片底部。判断口径：<b>自主</b> = 策略输出关节或目标；<b>混合</b> = 人给高层意图、机载负责平衡；<b>遥操作</b> = 人直接控动作。</div>
+    <label class="search" for="q">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m13.5 13.5 3.5 3.5"/></svg>
+      <input id="q" type="search" placeholder="搜索片段、方案或标签" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
 
-<div class="legend">
-  <span>图例：</span>
-  <span class="tag auto">自主</span>
-  <span class="tag tele">遥操作/混合</span>
-  <span class="tag sim">仿真</span>
-  <span class="tag real">真机</span>
-</div>
+    <div class="side-label"><span>Workspace</span></div>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#top" class="on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="14" height="14"/><path d="M3 8h14M8 8v9"/></svg>研究概览</a>
+      <a href="#library"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 17V3M3 17h14"/><path d="m6 13 3.5-4 3 2.5L17 6"/></svg>片段库<em>25</em></a>
+      <a href="#featured"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="14" height="10"/><path d="M7 17h6"/></svg>重点项目<em>4</em></a>
+      <a href="#notes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 3h9l3 3v11H4z"/><path d="M7 8h6M7 11h6M7 14h4"/></svg>研究观察<em>5</em></a>
+    </nav>
 
-<div class="bar">
-  <button class="on" data-f="all">全部</button>
-  <button data-f="sim">仿真</button>
-  <button data-f="real">真机</button>
-  <button data-f="auto">自主</button>
-  <button data-f="tele">遥操作/混合</button>
-  <button data-f="open">开源</button>
-  <button data-f="commercial">商业/赛事</button>
-</div>
+    <div class="side-label"><span>研究专题</span><span>▼</span></div>
+    <div class="topics" role="group" aria-label="按类别筛选">
+      <button data-f="sim">开源 / 仿真<b>13</b></button>
+      <button data-f="real">真机片段<b>12</b></button>
+      <button data-f="tele">商业 / 赛事<b>8</b></button>
+      <button data-f="all">全部片段<b>25</b></button>
+    </div>
 
-<main id="grid">
+    <div class="side-foot">
+      <span class="dot"></span>结构化素材索引<br>25 段 · 12 个方案 · 4 类
+      <a href="https://github.com/PICO4robot/ResearchSummary-RL-boxing" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    </div>
+  </aside>
 
-  <article class="card" data-tags="sim auto open">
+  <div class="main" id="top">
+    <header class="topbar">
+      <div class="crumb"><i></i>RL BOXING / RESEARCH INDEX</div>
+      <div class="top-actions">
+        <a href="#library">搜索片段</a>
+        <a class="primary" href="https://github.com/PICO4robot/ResearchSummary-RL-boxing" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="kicker">Research workspace · 2026.12.11</div>
+      <section class="hero" style="border-bottom:1px solid var(--line)">
+        <div>
+          <h1>人形机器人拳击，<span class="accent">从证据开始理解。</span></h1>
+          <p class="lede">不再从一条宣传片直接下结论。按自主程度、仿真与真机、开源与赛事分层，进入每一段素材，核对控制方式、对手、判罚与来源。</p>
+          <div class="cta">
+            <a class="btn" href="#library">进入片段库 <span aria-hidden="true">→</span></a>
+            <a class="btn ghost" href="#notes">阅读研究观察</a>
+          </div>
+        </div>
+        <div>
+          <div class="stats">
+            <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14"/><path d="m10 9 5 3-5 3z"/></svg><b>25</b><span>片段</span></div>
+            <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-5 3 3 5-7"/></svg><b>12</b><span>方案</span></div>
+            <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/></svg><b>4</b><span>类别</span></div>
+            <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h10l4 4v12H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg><b>35</b><span>素材</span></div>
+          </div>
+          <div class="stat-note">自主 = 策略输出关节或目标 · 混合 = 人给意图、机载平衡 · 遥操作 = 人直接控动作</div>
+        </div>
+      </section>
+
+      <section id="map">
+        <div class="sec-head">
+          <div><div class="kicker" style="margin:0 0 10px">Research map</div><h2>研究版图</h2></div>
+          <p>四组不是页面分组，而是可独立检索的证据集合。每组标注控制方式与环境，先看边界，再看行为。</p>
+        </div>
+        <ol class="map">
+          <li><a href="#library" data-jump="sim"><span class="no">01</span><span><h3>开源方法 · 仿真</h3><p>冻结控制器、隐空间自博弈、跨本体跟踪与最小环境，全部为仿真片段。</p></span><span class="n"><b>13</b> 段</span><span class="arw">↗</span></a></li>
+          <li><a href="#library" data-jump="real"><span class="no">02</span><span><h3>开源方法 · 真机</h3><p>零样本迁移与跨本体部署；关注接触后的重心、护具碰撞与摔倒率。</p></span><span class="n"><b>5</b> 段</span><span class="arw">↗</span></a></li>
+          <li><a href="#library" data-jump="tele"><span class="no">03</span><span><h3>商业与赛事</h3><p>官方发布、CMG、URKL、REK 与人物对打；多为遥控或混合控制。</p></span><span class="n"><b>7</b> 段</span><span class="arw">↗</span></a></li>
+          <li><a href="#library" data-jump="all"><span class="no">04</span><span><h3>交互与在线环境</h3><p>浏览器内接管离散技能，直接感受“高层选技能、低层执行”的接口手感。</p></span><span class="n"><b>1</b> 段</span><span class="arw">↗</span></a></li>
+        </ol>
+      </section>
+
+      <section id="notes">
+        <div class="sec-head">
+          <div><div class="kicker" style="margin:0 0 10px">Editorial layer</div><h2>关键判断</h2></div>
+          <p>五条判断对应页面里的具体片段与论文，不替代原始数据。</p>
+        </div>
+        <ol class="notes">
+          <li><span><b>“分钟级训练”只算新增任务学习。</b><span>HoloBoxing 的 7 分钟不含冻结控制器预训练、数据准备与真机验证，且论文只做仿真。</span></span></li>
+          <li><span><b>真机自主对打目前只有两处公开证据。</b><span>RoboStriker 的零样本片段与 X-Box 的三回合真机；其余多为遥控或混合控制。</span></span></li>
+          <li><span><b>原始关节空间自博弈会崩。</b><span>RoboStriker 对照中，29 维动作空间对隐空间方案的胜率为 0%，命中率 0.142 对 0.685。</span></span></li>
+          <li><span><b>判分胜负不等于拳质占优。</b><span>HoloBoxing 七分钟版本联赛第二，但对 RoboStriker 的有效接触是 4:85。</span></span></li>
+          <li><span><b>统一硬件把差异压到软件层。</b><span>URKL 统一发放 T800，恢复测试 3 秒满分、20 秒零分；观感不能直接外推到其他本体。</span></span></li>
+        </ol>
+      </section>
+
+      <section id="log">
+        <div class="sec-head">
+          <div><div class="kicker" style="margin:0 0 10px">Content log</div><h2>最近更新</h2></div>
+          <p>按素材入库顺序记录，全部可在片段库中定位。</p>
+        </div>
+        <ul class="log">
+          <li><time>12/11</time><a href="#c4">URKL 揭幕夜与上海站入库</a><em>商业 / 赛事</em></li>
+          <li><time>12/11</time><a href="#b1">RoboStriker 零样本真机片段入库</a><em>开源 / 真机</em></li>
+          <li><time>12/11</time><a href="#b2">X-Box 真机三回合入库</a><em>开源 / 真机</em></li>
+          <li><time>12/11</time><a href="#a1">HoloBoxing 长版本集锦入库</a><em>开源 / 仿真</em></li>
+          <li><time>12/11</time><a href="#a10">g1-motion-lab 沙袋与步法入库</a><em>开源 / 仿真</em></li>
+        </ul>
+      </section>
+
+      <section id="featured">
+        <div class="sec-head">
+          <div><div class="kicker" style="margin:0 0 10px">Featured records</div><h2>重点项目档案</h2></div>
+          <p>从完整档案进入，而不是从封面直接下结论。</p>
+        </div>
+        <div class="featured">
+          <a class="feat" href="#a1">
+            <div class="shot"><img src="assets/holoboxing_highlights.webp" alt="HoloBoxing 集锦"></div>
+            <div class="txt"><div class="lab">开源 / 仿真 · 1 段素材</div><h3>HoloBoxing：冻结控制器上的七分钟配方</h3><p>32 维 latent 目标、实测状态模仿与 PPO；联赛排名靠前，但有效接触并不占优。</p><span class="more">打开档案 →</span></div>
+          </a>
+          <a class="feat" href="#b1">
+            <div class="shot"><video src="assets/robostriker_real1.mp4" muted loop playsinline autoplay preload="metadata"></video></div>
+            <div class="txt"><div class="lab">开源 / 真机 · 2 段素材</div><h3>RoboStriker：单位球面隐空间的零样本迁移</h3><p>跟踪器 → 球面 latent 蒸馏 → LS-NFSP；真机戴护具对打，片段短、无连续回合。</p><span class="more">打开档案 →</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section id="library">
+        <div class="sec-head">
+          <div><div class="kicker" style="margin:0 0 10px">Clip library</div><h2>片段库</h2></div>
+          <p>25 段素材。筛选与搜索可叠加；每张卡片底部保留原始来源。</p>
+        </div>
+        <div class="toolbar" role="group" aria-label="筛选">
+          <button class="chip on" data-f="all">全部 <em>25</em></button>
+          <button class="chip" data-f="sim">仿真 <em>13</em></button>
+          <button class="chip" data-f="real">真机 <em>12</em></button>
+          <button class="chip" data-f="auto">自主 <em>18</em></button>
+          <button class="chip" data-f="tele">遥操作/混合 <em>7</em></button>
+          <button class="chip" data-f="open">开源 <em>17</em></button>
+          <button class="chip" data-f="commercial">商业/赛事 <em>8</em></button>
+          <span class="result" id="count">25 段</span>
+        </div>
+        <div class="grid" id="grid">
+          <article class="card" id="a1" data-title="HoloBoxing 长版本 vs RoboStriker latent 目标 + 冻结 HoloMotion 控制器 · 21.4 分钟训练版本 集锦，非整场。多数得分来自判分，接触数并不占优。 sim auto open" data-tags="sim auto open">
     <div class="media"><img src="assets/holoboxing_highlights.webp" alt="HoloBoxing 集锦"></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
@@ -84,8 +339,7 @@
       <p class="src">原始：<a href="https://arxiv.org/abs/2610.32909" target="_blank" rel="noopener">论文</a> · <a href="https://github.com/HorizonRobotics/HoloMotion/tree/master/holoboxing" target="_blank" rel="noopener">代码与竞赛教程</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="sim auto open">
+<article class="card" id="a2" data-title="RoboStriker 自博弈 单位球面 latent + LS-NFSP · Isaac Lab · 两个 G1 训练后的对打画面，未标胜负和步数。 sim auto open" data-tags="sim auto open">
     <div class="media"><video src="assets/robostriker_selfplay.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
@@ -96,8 +350,7 @@
       <p class="src">原始：<a href="https://sites.google.com/view/robo-striker/" target="_blank" rel="noopener">项目页</a> · <a href="https://arxiv.org/abs/2608.16195" target="_blank" rel="noopener">论文</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="sim auto open">
+<article class="card" id="a3" data-title="RoboStriker 训练早期 Isaac Lab 训练过程 不是最终策略，用来判断收敛速度与早期崩坏。 sim auto open" data-tags="sim auto open">
     <div class="media"><video src="assets/robostriker_train_early.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
@@ -108,8 +361,7 @@
       <p class="src">原始：<a href="https://sites.google.com/view/robo-striker/" target="_blank" rel="noopener">项目页</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="sim auto open">
+<article class="card" id="a4" data-title="RoboStriker MuJoCo sim2sim MuJoCo 中对打与单机动作 只验证 sim2sim，不代表真机。 sim auto open" data-tags="sim auto open">
     <div class="media"><video src="assets/robostriker_mujoco1.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
@@ -120,8 +372,7 @@
       <p class="src">本地另有：<a href="assets/robostriker_mujoco2.mp4" target="_blank">文件 2</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="sim auto open">
+<article class="card" id="a5" data-title="RoboStriker 长视频 论文附带完整对打 无解说与判分，适合看行为分布。 sim auto open" data-tags="sim auto open">
     <div class="media"><video src="assets/robostriker_long.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
@@ -132,8 +383,7 @@
       <p class="src">原始：<a href="https://drive.google.com/file/d/1K9WCt-JwOZyoKlzsx30mGRckgKhZ9DEe/view" target="_blank" rel="noopener">Drive</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="sim auto open">
+<article class="card" id="a6" data-title="X-Box vs RoboStriker 离散 17 指令 + PSRO 种群 · 仿真 作者选定片段，X-Box 红方。 sim auto open" data-tags="sim auto open">
     <div class="media"><video src="assets/xbox_sim_vs_robostriker.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
@@ -144,8 +394,7 @@
       <p class="src">原始：<a href="https://sites.google.com/view/x-box-humanoid" target="_blank" rel="noopener">项目页</a> · <a href="https://arxiv.org/abs/2611.40488" target="_blank" rel="noopener">论文</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="sim auto open">
+<article class="card" id="a7" data-title="X-Box vs baseline 仿真对打 baseline 非 SOTA，主要看压制方式。 sim auto open" data-tags="sim auto open">
     <div class="media"><video src="assets/xbox_sim_vs_baseline.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
@@ -156,8 +405,7 @@
       <p class="src">原始：<a href="https://sites.google.com/view/x-box-humanoid" target="_blank" rel="noopener">项目页</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="sim auto open">
+<article class="card" id="a8" data-title="SMPLOlympics boxing PHC / AMP 体系下的简化拳击任务 规则简化，是最小可跑环境，不是完整对抗策略。 sim auto open" data-tags="sim auto open">
     <div class="media"><video src="assets/smplolympics.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
@@ -168,8 +416,7 @@
       <p class="src">原始：<a href="https://github.com/SMPLOlympics/SMPLOlympics/blob/master/phc/env/tasks/humanoid_boxing.py" target="_blank" rel="noopener">任务文件</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="sim auto open">
+<article class="card" id="a9" data-title="SLMP two-agent combat 球面 latent 先验 · 两名物理角色 只有 gif，无完整比赛；仓库部分为 TODO。 sim auto open" data-tags="sim auto open">
     <div class="media"><video src="assets/slmp_combat.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
@@ -180,8 +427,7 @@
       <p class="src">原始：<a href="https://github.com/Colin-Jing/SLMP_Combat" target="_blank" rel="noopener">仓库</a> · <a href="https://arxiv.org/abs/2603.01294" target="_blank" rel="noopener">论文</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="sim auto open">
+<article class="card" id="a10" data-title="g1-motion-lab 拳击组合 BC + DAgger + PPO · MuJoCo · 单机 单机打沙袋，无对手、无真机。 sim auto open" data-tags="sim auto open">
     <div class="media"><video src="assets/g1lab_boxing.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
@@ -192,8 +438,7 @@
       <p class="src">原始：<a href="https://github.com/Yangruncheng/g1-motion-lab" target="_blank" rel="noopener">仓库</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="sim auto open">
+<article class="card" id="a11" data-title="g1-motion-lab 快速组合 高频混合拳 · MuJoCo 看频率上限与稳定性。 sim auto open" data-tags="sim auto open">
     <div class="media"><video src="assets/g1lab_fastcombo.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
@@ -204,8 +449,7 @@
       <p class="src">原始：<a href="https://github.com/Yangruncheng/g1-motion-lab" target="_blank" rel="noopener">仓库</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="sim auto open">
+<article class="card" id="a12" data-title="g1-motion-lab 踢拳 低踢 + 拳 · MuJoCo 下肢攻击后的平衡是重点。 sim auto open" data-tags="sim auto open">
     <div class="media"><video src="assets/g1lab_kicks.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
@@ -216,8 +460,7 @@
       <p class="src">原始：<a href="https://github.com/Yangruncheng/g1-motion-lab" target="_blank" rel="noopener">仓库</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="real auto open">
+<article class="card" id="b1" data-title="RoboStriker 真机 零样本迁移 · G1 戴护具对打 片段短，无连续回合。 real auto open" data-tags="real auto open">
     <div class="media"><video src="assets/robostriker_real1.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag real">真机</span><span class="tag">开源</span></div>
@@ -228,8 +471,7 @@
       <p class="src">本地另有：<a href="assets/robostriker_real2.mp4" target="_blank">文件 2</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="real auto open">
+<article class="card" id="b2" data-title="X-Box A3 vs A3 真机三回合 · 同一本体 全程零摔倒，场地与护具受限。 real auto open" data-tags="real auto open">
     <div class="media"><video src="assets/xbox_real_a3_a3_r1.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag real">真机</span><span class="tag">开源</span></div>
@@ -240,8 +482,7 @@
       <p class="src">本地另有：<a href="assets/xbox_real_a3_a3_r2.mp4" target="_blank">第 2 回合</a> · <a href="assets/xbox_real_a3_a3_r3.mp4" target="_blank">第 3 回合</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="real auto open">
+<article class="card" id="b3" data-title="X-Box A3 vs G1 跨本体共用一套参数 身高臂展差异大，观感不对等。 real auto open" data-tags="real auto open">
     <div class="media"><video src="assets/xbox_real_a3_g1_r1.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag real">真机</span><span class="tag">开源</span></div>
@@ -252,8 +493,7 @@
       <p class="src">本地另有：<a href="assets/xbox_real_a3_g1_r2.mp4" target="_blank">第 2 回合</a> · <a href="assets/xbox_real_a3_g1_r3.mp4" target="_blank">第 3 回合</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="real auto open">
+<article class="card" id="b4" data-title="X-Box vs baseline 真机 A3 对 baseline A3 / G1 baseline 非公开 SOTA。 real auto open" data-tags="real auto open">
     <div class="media"><video src="assets/xbox_real_a3_baseA3_r1.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag real">真机</span><span class="tag">开源</span></div>
@@ -264,8 +504,7 @@
       <p class="src">本地另有：<a href="assets/xbox_real_a3_baseG1_r1.mp4" target="_blank">对 baseline G1</a> · <a href="assets/xbox_real_a3_baseA3_r2.mp4" target="_blank">A3 第 2 回合</a> · <a href="assets/xbox_real_a3_baseA3_r3.mp4" target="_blank">A3 第 3 回合</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="real auto commercial">
+<article class="card" id="b5" data-title="HoloMotion-2 五点接口真机拳击 上游规划只给骨盆/双腕/双踝，全身由控制器补全 新闻页配图，非完整比赛。 real auto commercial" data-tags="real auto commercial">
     <div class="media"><img src="assets/holomotion2_boxing.png" alt="HoloMotion-2 五点拳击"></div>
     <div class="body">
       <div class="tags"><span class="tag auto">自主</span><span class="tag real">真机</span><span class="tag">厂商</span></div>
@@ -276,8 +515,7 @@
       <p class="src">原始：<a href="https://www.horizon.auto/news/technology/490" target="_blank" rel="noopener">技术页</a> · <a href="http://finance.people.com.cn/n1/2026/1204/c1004-40845808.html" target="_blank" rel="noopener">人民网</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="real tele commercial">
+<article class="card" id="c1" data-title="宇树 G1 官方宣传片 打沙袋、对人、对 G1 剪辑密集，非自主决策；看工程完成度。 real tele commercial" data-tags="real tele commercial">
     <div class="media"><video src="assets/unitree_official_trailer.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag tele">遥操作/动捕</span><span class="tag real">真机</span><span class="tag">商业</span></div>
@@ -288,8 +526,7 @@
       <p class="src">原始：<a href="https://www.bilibili.com/video/BV1CvdLY8Exb/" target="_blank" rel="noopener">B 站</a> · <a href="https://b23.tv/vdUnlhf" target="_blank" rel="noopener">一镜到底（外部）</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="real tele commercial">
+<article class="card" id="c2" data-title="宇树官网演示 直拳、勾拳、正蹬 营销素材，三种操控方式；本卡为片段 2。 real tele commercial" data-tags="real tele commercial">
     <div class="media"><video src="assets/unitree_2.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag tele">遥控/体感/语音</span><span class="tag real">真机</span><span class="tag">商业</span></div>
@@ -300,8 +537,7 @@
       <p class="src">本地另有：<a href="assets/unitree_3.mp4" target="_blank">片段 3</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="real tele commercial">
+<article class="card" id="c3" data-title="CMG 2025 机甲格斗擂台赛 4 台 G1 · 3 回合 × 2 分钟 · 手 1 分/腿 3 分 表演赛为主，操作水平差异大；本片为赛事报道。 real tele commercial" data-tags="real tele commercial">
     <div class="media"><video src="assets/cmg_report.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag tele">人类操作员</span><span class="tag real">真机</span><span class="tag">赛事</span></div>
@@ -312,8 +548,7 @@
       <p class="src">原始：<a href="https://m.yangshipin.cn/portrait_video?vid=k000092fuvp&cid=peh2yfojg1wt65v" target="_blank" rel="noopener">央视频合集</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="real tele commercial">
+<article class="card" id="c4" data-title="URKL 揭幕夜集锦 T800 · 统一硬件 · 5 回合判分 官方集锦；揭幕战出现无头续战。 real tele commercial" data-tags="real tele commercial">
     <div class="media"><video src="assets/urkl_highlights.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag tele">混合控制</span><span class="tag real">真机</span><span class="tag">赛事</span></div>
@@ -324,8 +559,7 @@
       <p class="src">本地另有：<a href="assets/urkl_opening_match.mp4" target="_blank">比赛环节长版</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="real tele commercial">
+<article class="card" id="c5" data-title="URKL 上海站 全量剪辑 · 含 1v2 场次 商业赛事剪辑；新增起身与跳跃膝。 real tele commercial" data-tags="real tele commercial">
     <div class="media"><video src="assets/urkl_shanghai.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag tele">混合控制</span><span class="tag real">真机</span><span class="tag">赛事</span></div>
@@ -336,8 +570,7 @@
       <p class="src">原始：<a href="https://www.youtube.com/watch?v=5S7UbyP6dXA" target="_blank" rel="noopener">YouTube</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="real tele commercial">
+<article class="card" id="c6" data-title="REK 机器人格斗赛（CNET） 美国赛事 · 人类实时遥控 无自主决策，纯遥控上限与观感。 real tele commercial" data-tags="real tele commercial">
     <div class="media"><video src="assets/rek_cnet.mp4" controls muted loop preload="metadata"></video></div>
     <div class="body">
       <div class="tags"><span class="tag tele">遥操作</span><span class="tag real">真机</span><span class="tag">赛事</span></div>
@@ -348,8 +581,7 @@
       <p class="src">原始：<a href="https://www.youtube.com/watch?v=2-c2vZmcwd8" target="_blank" rel="noopener">YouTube</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="real tele commercial">
+<article class="card" id="c7" data-title="众擎 T800 对人类 八角笼对网红拳手 表演性质，重点看力度与安全边界。 real tele commercial" data-tags="real tele commercial">
     <div class="media"><img src="assets/t800_vs_human.png" alt="T800 对人类"></div>
     <div class="body">
       <div class="tags"><span class="tag tele">遥操作</span><span class="tag real">真机</span><span class="tag">赛事</span></div>
@@ -360,8 +592,7 @@
       <p class="src">原始：<a href="https://www.ithome.com/1/006/596.htm" target="_blank" rel="noopener">IT之家</a></p>
     </div>
   </article>
-
-  <article class="card" data-tags="sim auto open">
+<article class="card" id="d1" data-title="GGSD 在线 demo 浏览器里用离散技能接管 G1 需联网；直接感受“高层选技能、低层执行”的接口手感。 sim auto open" data-tags="sim auto open">
     <div class="media"><a class="cta" href="https://ggsd-demo.github.io/" target="_blank" rel="noopener">▶ 打开在线 demo</a></div>
     <div class="body">
       <div class="tags"><span class="tag auto">可接管</span><span class="tag sim">浏览器仿真</span><span class="tag">交互</span></div>
@@ -372,24 +603,77 @@
       <p class="src">原始：<a href="https://ggsd-demo.github.io/" target="_blank" rel="noopener">demo</a></p>
     </div>
   </article>
+        </div>
+      </section>
 
-</main>
-
-<footer>
-  <p>素材来源：HoloMotion / RoboStriker / X-Box / SLMP / SMPLOlympics / g1-motion-lab 项目页，宇树官网与 B 站，央视频，URKL、REK 回放。版权归各主体，本地副本仅用于研究。</p>
-  <p>仓库：<a href="https://github.com/PICO4robot/ResearchSummary-RL-boxing" target="_blank" rel="noopener">PICO4robot/ResearchSummary-RL-boxing</a> · 索引：<a href="index.md" style="color:#5aa9ff">index.md</a></p>
-</footer>
+      <footer>
+        <div class="foot">
+          <span>素材：HoloMotion / RoboStriker / X-Box / SLMP / SMPLOlympics / g1-motion-lab，宇树、央视频、URKL、REK。版权归各主体，本站为研究用途的压缩副本。</span>
+          <span><a href="index.md">文字索引</a> · <a href="https://github.com/PICO4robot/ResearchSummary-RL-boxing" target="_blank" rel="noopener">GitHub</a> · 整理于 2026-12-11</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+</div>
 
 <script>
   const grid = document.getElementById('grid');
-  const buttons = [...document.querySelectorAll('.bar button')];
-  buttons.forEach(b => b.addEventListener('click', () => {
-    buttons.forEach(x => x.classList.toggle('on', x === b));
-    const f = b.dataset.f;
-    grid.querySelectorAll('.card').forEach(c => {
-      c.classList.toggle('hide', f !== 'all' && !c.dataset.tags.split(' ').includes(f));
+  const count = document.getElementById('count');
+  const q = document.getElementById('q');
+  let filter = 'all';
+  let query = '';
+
+  function apply() {
+    const cards = [...grid.querySelectorAll('.card')];
+    let shown = 0;
+    cards.forEach(card => {
+      const tags = card.dataset.tags || '';
+      const text = (card.dataset.title || '') + ' ' + tags;
+      const okFilter = filter === 'all' || tags.split(' ').includes(filter);
+      const okQuery = !query || text.toLowerCase().includes(query);
+      const visible = okFilter && okQuery;
+      card.classList.toggle('hide', !visible);
+      if (visible) shown++;
     });
-  }));
+    count.textContent = shown + ' 段';
+  }
+
+  document.querySelectorAll('[data-f]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      filter = btn.dataset.f;
+      document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.f === filter));
+      document.querySelectorAll('.topics button').forEach(c => c.classList.toggle('on', c.dataset.f === filter));
+      document.getElementById('library').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      apply();
+    });
+  });
+
+  document.querySelectorAll('[data-jump]').forEach(a => {
+    a.addEventListener('click', () => {
+      const f = a.dataset.jump;
+      filter = f;
+      document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.f === f));
+      apply();
+    });
+  });
+
+  q.addEventListener('input', () => { query = q.value.trim().toLowerCase(); apply(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; query = ''; apply(); q.blur(); }
+  });
+
+  const navLinks = [...document.querySelectorAll('.nav a')];
+  const secs = ['top', 'library', 'featured', 'notes'].map(id => document.getElementById(id)).filter(Boolean);
+  function syncNav() {
+    const y = window.scrollY + 140;
+    let cur = 'top';
+    let best = -1;
+    secs.forEach(el => { if (el.offsetTop <= y && el.offsetTop > best) { best = el.offsetTop; cur = el.id; } });
+    navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+  }
+  addEventListener('scroll', syncNav, { passive: true });
+  syncNav();
 </script>
 </body>
 </html>
