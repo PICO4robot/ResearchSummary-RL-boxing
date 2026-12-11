@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人形机器人拳击演示视频对比</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#171c24; --panel-2:#1e2530; --line:#2a3340;
+    --text:#e6edf3; --muted:#93a1b1; --accent:#ff5a5f; --blue:#5aa9ff; --green:#3ddc97; --amber:#ffc857;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif}
+  header{padding:28px 24px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#151a22,#0e1116)}
+  h1{margin:0 0 8px;font-size:24px;letter-spacing:.3px}
+  .sub{color:var(--muted);max-width:980px;margin:0}
+  .banner{margin:18px 24px;padding:12px 14px;border:1px solid #4a3a1a;background:#241d0f;color:#ffd98a;border-radius:10px;font-size:13px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;padding:16px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(14,17,22,.94);backdrop-filter:blur(6px);z-index:5}
+  button{background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+  button:hover{border-color:#4a5a6d}
+  button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  main{padding:22px 24px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;max-width:1600px;margin:0 auto}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .card.hide{display:none}
+  .media{aspect-ratio:16/10;background:#000;position:relative}
+  .media video,.media img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+  .media img{object-fit:contain;background:#0a0d12}
+  .media .cta{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#242c38,#0a0d12);color:#fff;text-decoration:none;font-size:17px;font-weight:600}
+  .body{padding:12px 14px 14px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.auto{color:var(--green);border-color:#215c42}
+  .tag.tele{color:var(--amber);border-color:#5a4620}
+  .tag.sim{color:var(--blue);border-color:#1f4468}
+  .tag.real{color:var(--accent);border-color:#6a2a2c}
+  h2{font-size:15px;margin:0 0 6px}
+  .meta{font-size:12px;color:var(--muted);margin:0 0 8px}
+  .note{font-size:13px;margin:0 0 10px}
+  .watch{font-size:12px;color:#bfd0e0;margin:0}
+  .watch b{color:#fff}
+  .src{font-size:12px;margin-top:6px}
+  .src a{color:var(--blue);text-decoration:none}
+  .src a:hover{text-decoration:underline}
+  footer{padding:0 24px 50px;color:var(--muted);font-size:12px;max-width:1100px;margin:0 auto}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding:12px 24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>人形机器人拳击演示视频对比</h1>
+  <p class="sub">开源方法、官方发布与赛事回放的集中对比。按“自主 / 遥操作 / 仿真 / 真机”标注；不同视频不是同一套评测，只看行为特征，不做强弱排名。</p>
+</header>
+
+<div class="banner">素材来自各项目页与官方发布，已降码率以便在线播放；外部原始链接保留在卡片底部。判断口径：<b>自主</b> = 策略输出关节或目标；<b>混合</b> = 人给高层意图、机载负责平衡；<b>遥操作</b> = 人直接控动作。</div>
+
+<div class="legend">
+  <span>图例：</span>
+  <span class="tag auto">自主</span>
+  <span class="tag tele">遥操作/混合</span>
+  <span class="tag sim">仿真</span>
+  <span class="tag real">真机</span>
+</div>
+
+<div class="bar">
+  <button class="on" data-f="all">全部</button>
+  <button data-f="sim">仿真</button>
+  <button data-f="real">真机</button>
+  <button data-f="auto">自主</button>
+  <button data-f="tele">遥操作/混合</button>
+  <button data-f="open">开源</button>
+  <button data-f="commercial">商业/赛事</button>
+</div>
+
+<main id="grid">
+
+  <article class="card" data-tags="sim auto open">
+    <div class="media"><img src="assets/holoboxing_highlights.webp" alt="HoloBoxing 集锦"></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
+      <h2>A1 · HoloBoxing 长版本 vs RoboStriker</h2>
+      <p class="meta">latent 目标 + 冻结 HoloMotion 控制器 · 21.4 分钟训练版本</p>
+      <p class="note">集锦，非整场。多数得分来自判分，接触数并不占优。</p>
+      <p class="watch"><b>看：</b>距离控制、出拳后的重心回收、被压近身时的闪避。</p>
+      <p class="src">原始：<a href="https://arxiv.org/abs/2610.32909" target="_blank" rel="noopener">论文</a> · <a href="https://github.com/HorizonRobotics/HoloMotion/tree/master/holoboxing" target="_blank" rel="noopener">代码与竞赛教程</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="sim auto open">
+    <div class="media"><video src="assets/robostriker_selfplay.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
+      <h2>A2 · RoboStriker 自博弈</h2>
+      <p class="meta">单位球面 latent + LS-NFSP · Isaac Lab · 两个 G1</p>
+      <p class="note">训练后的对打画面，未标胜负和步数。</p>
+      <p class="watch"><b>看：</b>组合拳、贴身、攻防转换。</p>
+      <p class="src">原始：<a href="https://sites.google.com/view/robo-striker/" target="_blank" rel="noopener">项目页</a> · <a href="https://arxiv.org/abs/2608.16195" target="_blank" rel="noopener">论文</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="sim auto open">
+    <div class="media"><video src="assets/robostriker_train_early.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
+      <h2>A3 · RoboStriker 训练早期</h2>
+      <p class="meta">Isaac Lab 训练过程</p>
+      <p class="note">不是最终策略，用来判断收敛速度与早期崩坏。</p>
+      <p class="watch"><b>看：</b>从乱打到成形的过程。</p>
+      <p class="src">原始：<a href="https://sites.google.com/view/robo-striker/" target="_blank" rel="noopener">项目页</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="sim auto open">
+    <div class="media"><video src="assets/robostriker_mujoco1.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
+      <h2>A4 · RoboStriker MuJoCo sim2sim</h2>
+      <p class="meta">MuJoCo 中对打与单机动作</p>
+      <p class="note">只验证 sim2sim，不代表真机。</p>
+      <p class="watch"><b>看：</b>换仿真器后的稳定性。</p>
+      <p class="src">本地另有：<a href="assets/robostriker_mujoco2.mp4" target="_blank">文件 2</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="sim auto open">
+    <div class="media"><video src="assets/robostriker_long.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
+      <h2>A5 · RoboStriker 长视频</h2>
+      <p class="meta">论文附带完整对打</p>
+      <p class="note">无解说与判分，适合看行为分布。</p>
+      <p class="watch"><b>看：</b>多回合中的习惯动作。</p>
+      <p class="src">原始：<a href="https://drive.google.com/file/d/1K9WCt-JwOZyoKlzsx30mGRckgKhZ9DEe/view" target="_blank" rel="noopener">Drive</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="sim auto open">
+    <div class="media"><video src="assets/xbox_sim_vs_robostriker.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
+      <h2>A6 · X-Box vs RoboStriker</h2>
+      <p class="meta">离散 17 指令 + PSRO 种群 · 仿真</p>
+      <p class="note">作者选定片段，X-Box 红方。</p>
+      <p class="watch"><b>看：</b>指令切换频率、被反击后的恢复。</p>
+      <p class="src">原始：<a href="https://sites.google.com/view/x-box-humanoid" target="_blank" rel="noopener">项目页</a> · <a href="https://arxiv.org/abs/2611.40488" target="_blank" rel="noopener">论文</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="sim auto open">
+    <div class="media"><video src="assets/xbox_sim_vs_baseline.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
+      <h2>A7 · X-Box vs baseline</h2>
+      <p class="meta">仿真对打</p>
+      <p class="note">baseline 非 SOTA，主要看压制方式。</p>
+      <p class="watch"><b>看：</b>近身与出界逼抢。</p>
+      <p class="src">原始：<a href="https://sites.google.com/view/x-box-humanoid" target="_blank" rel="noopener">项目页</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="sim auto open">
+    <div class="media"><video src="assets/smplolympics.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
+      <h2>A8 · SMPLOlympics boxing</h2>
+      <p class="meta">PHC / AMP 体系下的简化拳击任务</p>
+      <p class="note">规则简化，是最小可跑环境，不是完整对抗策略。</p>
+      <p class="watch"><b>看：</b>基线的挥拳与站架。</p>
+      <p class="src">原始：<a href="https://github.com/SMPLOlympics/SMPLOlympics/blob/master/phc/env/tasks/humanoid_boxing.py" target="_blank" rel="noopener">任务文件</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="sim auto open">
+    <div class="media"><video src="assets/slmp_combat.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
+      <h2>A9 · SLMP two-agent combat</h2>
+      <p class="meta">球面 latent 先验 · 两名物理角色</p>
+      <p class="note">只有 gif，无完整比赛；仓库部分为 TODO。</p>
+      <p class="watch"><b>看：</b>随机采样 latent 的动作多样性。</p>
+      <p class="src">原始：<a href="https://github.com/Colin-Jing/SLMP_Combat" target="_blank" rel="noopener">仓库</a> · <a href="https://arxiv.org/abs/2603.01294" target="_blank" rel="noopener">论文</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="sim auto open">
+    <div class="media"><video src="assets/g1lab_boxing.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
+      <h2>A10 · g1-motion-lab 拳击组合</h2>
+      <p class="meta">BC + DAgger + PPO · MuJoCo · 单机</p>
+      <p class="note">单机打沙袋，无对手、无真机。</p>
+      <p class="watch"><b>看：</b>出拳衔接、步法、倒地恢复。</p>
+      <p class="src">原始：<a href="https://github.com/Yangruncheng/g1-motion-lab" target="_blank" rel="noopener">仓库</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="sim auto open">
+    <div class="media"><video src="assets/g1lab_fastcombo.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
+      <h2>A11 · g1-motion-lab 快速组合</h2>
+      <p class="meta">高频混合拳 · MuJoCo</p>
+      <p class="note">看频率上限与稳定性。</p>
+      <p class="watch"><b>看：</b>连续出拳时的重心。</p>
+      <p class="src">原始：<a href="https://github.com/Yangruncheng/g1-motion-lab" target="_blank" rel="noopener">仓库</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="sim auto open">
+    <div class="media"><video src="assets/g1lab_kicks.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag sim">仿真</span><span class="tag">开源</span></div>
+      <h2>A12 · g1-motion-lab 踢拳</h2>
+      <p class="meta">低踢 + 拳 · MuJoCo</p>
+      <p class="note">下肢攻击后的平衡是重点。</p>
+      <p class="watch"><b>看：</b>收腿与支撑脚。</p>
+      <p class="src">原始：<a href="https://github.com/Yangruncheng/g1-motion-lab" target="_blank" rel="noopener">仓库</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="real auto open">
+    <div class="media"><video src="assets/robostriker_real1.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag real">真机</span><span class="tag">开源</span></div>
+      <h2>B1 · RoboStriker 真机</h2>
+      <p class="meta">零样本迁移 · G1 戴护具对打</p>
+      <p class="note">片段短，无连续回合。</p>
+      <p class="watch"><b>看：</b>接触后的重心、护具碰撞下的出拳。</p>
+      <p class="src">本地另有：<a href="assets/robostriker_real2.mp4" target="_blank">文件 2</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="real auto open">
+    <div class="media"><video src="assets/xbox_real_a3_a3_r1.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag real">真机</span><span class="tag">开源</span></div>
+      <h2>B2 · X-Box A3 vs A3</h2>
+      <p class="meta">真机三回合 · 同一本体</p>
+      <p class="note">全程零摔倒，场地与护具受限。</p>
+      <p class="watch"><b>看：</b>近身后的脱离、边线处理。</p>
+      <p class="src">本地另有：<a href="assets/xbox_real_a3_a3_r2.mp4" target="_blank">第 2 回合</a> · <a href="assets/xbox_real_a3_a3_r3.mp4" target="_blank">第 3 回合</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="real auto open">
+    <div class="media"><video src="assets/xbox_real_a3_g1_r1.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag real">真机</span><span class="tag">开源</span></div>
+      <h2>B3 · X-Box A3 vs G1</h2>
+      <p class="meta">跨本体共用一套参数</p>
+      <p class="note">身高臂展差异大，观感不对等。</p>
+      <p class="watch"><b>看：</b>不同尺寸下的距离补偿。</p>
+      <p class="src">本地另有：<a href="assets/xbox_real_a3_g1_r2.mp4" target="_blank">第 2 回合</a> · <a href="assets/xbox_real_a3_g1_r3.mp4" target="_blank">第 3 回合</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="real auto open">
+    <div class="media"><video src="assets/xbox_real_a3_baseA3_r1.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag real">真机</span><span class="tag">开源</span></div>
+      <h2>B4 · X-Box vs baseline 真机</h2>
+      <p class="meta">A3 对 baseline A3 / G1</p>
+      <p class="note">baseline 非公开 SOTA。</p>
+      <p class="watch"><b>看：</b>与消融策略的差别。</p>
+      <p class="src">本地另有：<a href="assets/xbox_real_a3_baseG1_r1.mp4" target="_blank">对 baseline G1</a> · <a href="assets/xbox_real_a3_baseA3_r2.mp4" target="_blank">A3 第 2 回合</a> · <a href="assets/xbox_real_a3_baseA3_r3.mp4" target="_blank">A3 第 3 回合</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="real auto commercial">
+    <div class="media"><img src="assets/holomotion2_boxing.png" alt="HoloMotion-2 五点拳击"></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">自主</span><span class="tag real">真机</span><span class="tag">厂商</span></div>
+      <h2>B5 · HoloMotion-2 五点接口真机拳击</h2>
+      <p class="meta">上游规划只给骨盆/双腕/双踝，全身由控制器补全</p>
+      <p class="note">新闻页配图，非完整比赛。</p>
+      <p class="watch"><b>看：</b>躯干扭转与防摔步法的补全质量。</p>
+      <p class="src">原始：<a href="https://www.horizon.auto/news/technology/490" target="_blank" rel="noopener">技术页</a> · <a href="http://finance.people.com.cn/n1/2026/1204/c1004-40845808.html" target="_blank" rel="noopener">人民网</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="real tele commercial">
+    <div class="media"><video src="assets/unitree_official_trailer.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag tele">遥操作/动捕</span><span class="tag real">真机</span><span class="tag">商业</span></div>
+      <h2>C1 · 宇树 G1 官方宣传片</h2>
+      <p class="meta">打沙袋、对人、对 G1</p>
+      <p class="note">剪辑密集，非自主决策；看工程完成度。</p>
+      <p class="watch"><b>看：</b>起身速度、抗摔、动作幅度。</p>
+      <p class="src">原始：<a href="https://www.bilibili.com/video/BV1CvdLY8Exb/" target="_blank" rel="noopener">B 站</a> · <a href="https://b23.tv/vdUnlhf" target="_blank" rel="noopener">一镜到底（外部）</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="real tele commercial">
+    <div class="media"><video src="assets/unitree_2.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag tele">遥控/体感/语音</span><span class="tag real">真机</span><span class="tag">商业</span></div>
+      <h2>C2 · 宇树官网演示</h2>
+      <p class="meta">直拳、勾拳、正蹬</p>
+      <p class="note">营销素材，三种操控方式；本卡为片段 2。</p>
+      <p class="watch"><b>看：</b>不同操控方式的响应差异。</p>
+      <p class="src">本地另有：<a href="assets/unitree_3.mp4" target="_blank">片段 3</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="real tele commercial">
+    <div class="media"><video src="assets/cmg_report.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag tele">人类操作员</span><span class="tag real">真机</span><span class="tag">赛事</span></div>
+      <h2>C3 · CMG 2025 机甲格斗擂台赛</h2>
+      <p class="meta">4 台 G1 · 3 回合 × 2 分钟 · 手 1 分/腿 3 分</p>
+      <p class="note">表演赛为主，操作水平差异大；本片为赛事报道。</p>
+      <p class="watch"><b>看：</b>判罚下的攻防取舍、倒地恢复。</p>
+      <p class="src">原始：<a href="https://m.yangshipin.cn/portrait_video?vid=k000092fuvp&cid=peh2yfojg1wt65v" target="_blank" rel="noopener">央视频合集</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="real tele commercial">
+    <div class="media"><video src="assets/urkl_highlights.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag tele">混合控制</span><span class="tag real">真机</span><span class="tag">赛事</span></div>
+      <h2>C4 · URKL 揭幕夜集锦</h2>
+      <p class="meta">T800 · 统一硬件 · 5 回合判分</p>
+      <p class="note">官方集锦；揭幕战出现无头续战。</p>
+      <p class="watch"><b>看：</b>起身、边线处理、抗冲击。</p>
+      <p class="src">本地另有：<a href="assets/urkl_opening_match.mp4" target="_blank">比赛环节长版</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="real tele commercial">
+    <div class="media"><video src="assets/urkl_shanghai.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag tele">混合控制</span><span class="tag real">真机</span><span class="tag">赛事</span></div>
+      <h2>C5 · URKL 上海站</h2>
+      <p class="meta">全量剪辑 · 含 1v2 场次</p>
+      <p class="note">商业赛事剪辑；新增起身与跳跃膝。</p>
+      <p class="watch"><b>看：</b>多目标时的站位。</p>
+      <p class="src">原始：<a href="https://www.youtube.com/watch?v=5S7UbyP6dXA" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="real tele commercial">
+    <div class="media"><video src="assets/rek_cnet.mp4" controls muted loop preload="metadata"></video></div>
+    <div class="body">
+      <div class="tags"><span class="tag tele">遥操作</span><span class="tag real">真机</span><span class="tag">赛事</span></div>
+      <h2>C6 · REK 机器人格斗赛（CNET）</h2>
+      <p class="meta">美国赛事 · 人类实时遥控</p>
+      <p class="note">无自主决策，纯遥控上限与观感。</p>
+      <p class="watch"><b>看：</b>操作员的节奏与安全距离。</p>
+      <p class="src">原始：<a href="https://www.youtube.com/watch?v=2-c2vZmcwd8" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="real tele commercial">
+    <div class="media"><img src="assets/t800_vs_human.png" alt="T800 对人类"></div>
+    <div class="body">
+      <div class="tags"><span class="tag tele">遥操作</span><span class="tag real">真机</span><span class="tag">赛事</span></div>
+      <h2>C7 · 众擎 T800 对人类</h2>
+      <p class="meta">八角笼对网红拳手</p>
+      <p class="note">表演性质，重点看力度与安全边界。</p>
+      <p class="watch"><b>看：</b>踢击后的收力与距离。</p>
+      <p class="src">原始：<a href="https://www.ithome.com/1/006/596.htm" target="_blank" rel="noopener">IT之家</a></p>
+    </div>
+  </article>
+
+  <article class="card" data-tags="sim auto open">
+    <div class="media"><a class="cta" href="https://ggsd-demo.github.io/" target="_blank" rel="noopener">▶ 打开在线 demo</a></div>
+    <div class="body">
+      <div class="tags"><span class="tag auto">可接管</span><span class="tag sim">浏览器仿真</span><span class="tag">交互</span></div>
+      <h2>D1 · GGSD 在线 demo</h2>
+      <p class="meta">浏览器里用离散技能接管 G1</p>
+      <p class="note">需联网；直接感受“高层选技能、低层执行”的接口手感。</p>
+      <p class="watch"><b>看：</b>技能数量与组合空间。</p>
+      <p class="src">原始：<a href="https://ggsd-demo.github.io/" target="_blank" rel="noopener">demo</a></p>
+    </div>
+  </article>
+
+</main>
+
+<footer>
+  <p>素材来源：HoloMotion / RoboStriker / X-Box / SLMP / SMPLOlympics / g1-motion-lab 项目页，宇树官网与 B 站，央视频，URKL、REK 回放。版权归各主体，本地副本仅用于研究。</p>
+  <p>仓库：<a href="https://github.com/PICO4robot/ResearchSummary-RL-boxing" target="_blank" rel="noopener">PICO4robot/ResearchSummary-RL-boxing</a> · 索引：<a href="index.md" style="color:#5aa9ff">index.md</a></p>
+</footer>
+
+<script>
+  const grid = document.getElementById('grid');
+  const buttons = [...document.querySelectorAll('.bar button')];
+  buttons.forEach(b => b.addEventListener('click', () => {
+    buttons.forEach(x => x.classList.toggle('on', x === b));
+    const f = b.dataset.f;
+    grid.querySelectorAll('.card').forEach(c => {
+      c.classList.toggle('hide', f !== 'all' && !c.dataset.tags.split(' ').includes(f));
+    });
+  }));
+</script>
+</body>
+</html>
